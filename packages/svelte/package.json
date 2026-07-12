@@ -1,0 +1,68 @@
+{
+  "name": "@status-ink/svelte",
+  "version": "0.0.0",
+  "description": "Svelte bindings for animated status and progress text.",
+  "keywords": [
+    "animation",
+    "progress",
+    "status",
+    "svelte",
+    "text"
+  ],
+  "homepage": "https://ma1kovich.github.io/status-ink/",
+  "bugs": {
+    "url": "https://github.com/Ma1kovich/status-ink/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Ma1kovich",
+    "url": "https://github.com/Ma1kovich"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ma1kovich/status-ink.git",
+    "directory": "packages/svelte"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "svelte-package --input src --output dist --tsconfig tsconfig.build.json && node ../../scripts/copy-adapter-style.mjs packages/svelte",
+    "postpack": "node ../../scripts/unstage-shared-dependency.mjs",
+    "prepack": "node ../../scripts/stage-shared-dependency.mjs"
+  },
+  "dependencies": {
+    "@status-ink/core": "0.0.0",
+    "@status-ink/shared": "0.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "2.5.8",
+    "jsdom": "28.1.0",
+    "svelte": "5.56.4"
+  },
+  "peerDependencies": {
+    "svelte": ">=5.0.0 <6"
+  },
+  "bundleDependencies": [
+    "@status-ink/shared"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,12 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  role="img"
+  aria-labelledby="status-ink-splatter-title"
+>
+  <title id="status-ink-splatter-title">Status Ink splatter</title>
+  <path
+    fill="#62466b"
+    d="M32 6C37 6 36 15 41 18C45 20 51 15 54 19C57 23 50 28 51 32C52 36 60 39 58 44C56 49 48 46 44 49C40 52 41 60 36 61C31 62 29 54 25 53C21 52 15 58 12 54C9 50 15 44 13 40C11 36 3 34 5 29C7 24 15 27 18 23C21 20 17 12 22 10C26 8 27 6 32 6Z"
+  />
+</svg>

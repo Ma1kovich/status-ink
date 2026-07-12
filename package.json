@@ -1,0 +1,67 @@
+{
+  "name": "status-ink-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Animated status and progress text packages.",
+  "homepage": "https://ma1kovich.github.io/status-ink/",
+  "bugs": {
+    "url": "https://github.com/Ma1kovich/status-ink/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Ma1kovich",
+    "url": "https://github.com/Ma1kovich"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ma1kovich/status-ink.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vp run @status-ink/demo#dev",
+    "check": "vp check",
+    "coverage": "vitest run --coverage",
+    "fix": "vp check --fix",
+    "typecheck": "vp check --no-fmt --no-lint",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "test": "vp test",
+    "test:examples": "node scripts/test-examples.mjs",
+    "test:packed-consumers": "node scripts/test-packed-consumers.mjs",
+    "test:readme-examples": "node scripts/test-readme-examples.mjs",
+    "verify:public-surface": "node scripts/verify-public-surface.mjs",
+    "build": "vp run --filter './packages/*' --filter './apps/*' build && node scripts/verify-adapter-styles.mjs",
+    "pack:dry-run": "node scripts/pack-dry-run.mjs",
+    "release:check": "npm run check && npm test && npm run build && npm run test:readme-examples && npm run verify:public-surface && npm run pack:dry-run && npm run test:packed-consumers && npm run test:examples",
+    "release:version": "lerna version",
+    "release:publish": "lerna publish from-git --yes"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "2.5.8",
+    "@sveltejs/vite-plugin-svelte": "7.1.2",
+    "@types/jsdom": "27.0.0",
+    "@vitejs/plugin-vue": "6.0.7",
+    "@vitest/coverage-v8": "4.1.9",
+    "@vue/compiler-sfc": "3.5.39",
+    "@vue/tsconfig": "0.9.1",
+    "conventional-changelog-conventionalcommits": "10.2.0",
+    "jsdom": "28.1.0",
+    "lerna": "9.0.7",
+    "svelte": "5.56.4",
+    "typescript": "6.0.3",
+    "vite-plus": "0.2.2",
+    "vue-tsc": "3.3.6"
+  },
+  "overrides": {
+    "js-yaml": "4.3.0",
+    "tar": "7.5.19"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.18.0 || >=24.11.0"
+  },
+  "packageManager": "npm@11.18.0"
+}

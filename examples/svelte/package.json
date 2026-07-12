@@ -1,0 +1,21 @@
+{
+  "name": "status-ink-svelte-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@status-ink/core": "0.1.0",
+    "@status-ink/svelte": "0.1.0",
+    "svelte": "5.56.4"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.1.2",
+    "typescript": "6.0.3",
+    "vite": "8.1.3"
+  }
+}

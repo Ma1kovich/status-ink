@@ -1,0 +1,55 @@
+.status-ink {
+  display: inline-block;
+  position: relative;
+}
+
+.status-ink--shimmer {
+  --status-ink-shimmer-duration: 3000ms;
+  --status-ink-shimmer-width: 35%;
+  --status-ink-shimmer-mask: linear-gradient(90deg, transparent, black, transparent);
+  --status-ink-shimmer-highlight-color: color-mix(in srgb, currentColor, white 55%);
+}
+
+.status-ink__shimmer {
+  animation: status-ink-shimmer var(--status-ink-shimmer-duration) ease-in-out infinite;
+  color: var(--status-ink-shimmer-highlight-color);
+  inset: 0;
+  mask-image: var(--status-ink-shimmer-mask);
+  mask-position: -60% 0;
+  mask-repeat: no-repeat;
+  mask-size: var(--status-ink-shimmer-width) 100%;
+  pointer-events: none;
+  position: absolute;
+  -webkit-mask-image: var(--status-ink-shimmer-mask);
+  -webkit-mask-position: -60% 0;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: var(--status-ink-shimmer-width) 100%;
+}
+
+.status-ink__highlight {
+  white-space: pre;
+}
+
+.status-ink__sr {
+  clip: rect(0 0 0 0);
+  border: 0;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@keyframes status-ink-shimmer {
+  from {
+    mask-position: -60% 0;
+    -webkit-mask-position: -60% 0;
+  }
+
+  to {
+    mask-position: 160% 0;
+    -webkit-mask-position: 160% 0;
+  }
+}

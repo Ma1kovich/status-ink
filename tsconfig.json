@@ -1,0 +1,38 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "exactOptionalPropertyTypes": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "paths": {
+      "@status-ink/core": ["./packages/core/src/index.ts"],
+      "@status-ink/react": ["./packages/react/src/index.ts"],
+      "@status-ink/shared": ["./packages/shared/src/index.ts"],
+      "@status-ink/svelte": ["./packages/svelte/src/index.ts"],
+      "@status-ink/vue": ["./packages/vue/src/index.ts"]
+    },
+    "skipLibCheck": true,
+    "strict": true
+  },
+  "include": [
+    "apps/**/*.ts",
+    "apps/**/*.vue",
+    "examples/**/*.svelte",
+    "examples/**/*.ts",
+    "examples/**/*.tsx",
+    "examples/**/*.vue",
+    "packages/**/*.svelte",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "scripts/packed-consumers/**/*.ts",
+    "test/**/*.ts",
+    "vite.config.ts"
+  ]
+}
