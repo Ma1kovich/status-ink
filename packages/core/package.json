@@ -1,6 +1,6 @@
 {
   "name": "@status-ink/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Framework-free primitives for animated status and progress text.",
   "keywords": [
     "animation",

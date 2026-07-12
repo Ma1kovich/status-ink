@@ -1,6 +1,6 @@
 {
   "name": "@status-ink/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React bindings for animated status and progress text.",
   "keywords": [
     "animation",
@@ -46,8 +46,8 @@
     "prepack": "node ../../scripts/stage-shared-dependency.mjs"
   },
   "dependencies": {
-    "@status-ink/core": "0.0.0",
-    "@status-ink/shared": "0.0.0"
+    "@status-ink/core": "0.1.0",
+    "@status-ink/shared": "0.1.0"
   },
   "devDependencies": {
     "@types/react": "19.2.17",

@@ -1,6 +1,6 @@
 {
   "name": "@status-ink/svelte",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Svelte bindings for animated status and progress text.",
   "keywords": [
     "animation",
@@ -48,8 +48,8 @@
     "prepack": "node ../../scripts/stage-shared-dependency.mjs"
   },
   "dependencies": {
-    "@status-ink/core": "0.0.0",
-    "@status-ink/shared": "0.0.0"
+    "@status-ink/core": "0.1.0",
+    "@status-ink/shared": "0.1.0"
   },
   "devDependencies": {
     "@sveltejs/package": "2.5.8",

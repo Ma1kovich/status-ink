@@ -1,6 +1,6 @@
 {
   "name": "status-ink-workspace",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Animated status and progress text packages.",
   "homepage": "https://ma1kovich.github.io/status-ink/",
@@ -48,7 +48,7 @@
     "@vitest/coverage-v8": "4.1.9",
     "@vue/compiler-sfc": "3.5.39",
     "@vue/tsconfig": "0.9.1",
-    "conventional-changelog-conventionalcommits": "10.2.0",
+    "conventional-changelog-conventionalcommits": "9.3.1",
     "jsdom": "28.1.0",
     "lerna": "9.0.7",
     "svelte": "5.56.4",
