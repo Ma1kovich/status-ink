@@ -16,16 +16,14 @@ const heroEffects = effectExamples.map(({ effect }) => effect);
 <template>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__copy">
-      <h1 id="hero-title">Make waiting<br />feel <em>alive.</em></h1>
+      <h1 id="hero-title">Make waiting<br />feel <em>alive</em></h1>
       <p class="hero__lede">
         Framework-neutral text effects for loading states, AI progress, and every small moment
         between queued and done.
       </p>
 
       <div class="hero__actions">
-        <a class="button button--primary" href="#effect-lab" rel="noopener" target="_blank"
-          >Explore the effects</a
-        >
+        <a class="button button--primary" href="#effect-lab">Explore the effects</a>
         <a
           class="button button--secondary"
           href="https://github.com/Ma1kovich/status-ink"

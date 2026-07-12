@@ -403,6 +403,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .lab-main,
+  .lab-workspace {
+    display: contents;
+  }
+
+  .primary-preview {
+    box-shadow: 0 12px 28px var(--color-shadow);
+    position: sticky;
+    top: 20px;
+    z-index: 4;
+  }
+
   .lab-controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     position: static;

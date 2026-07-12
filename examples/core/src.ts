@@ -11,15 +11,15 @@ if (!app) {
 app.innerHTML = `
   <main>
     <p class="eyebrow">@status-ink/core</p>
-    <h1>Animated status text without a framework.</h1>
+    <h1>Animated status text without a framework</h1>
     <label><input id="reduced-motion" type="checkbox" /> Reduce motion</label>
     <section>
       <h2>Controlled status</h2>
       <p id="controlled" class="status" aria-live="polite"></p>
-      <button id="advance" type="button">Advance status</button>
+      <button id="advance" type="button">Next status</button>
     </section>
     <section>
-      <h2>Autonomous fallback</h2>
+      <h2>Autonomous rotation</h2>
       <p id="autonomous" class="status"></p>
     </section>
   </main>

@@ -40,7 +40,7 @@ const customSelected = computed(() => selectedEffect.value === customEffectExamp
 <template>
   <section id="effect-lab" class="lab-section" aria-labelledby="lab-title">
     <div class="section-heading">
-      <h2 id="lab-title">Find your signal.</h2>
+      <h2 id="lab-title">Find your signal</h2>
       <p>
         Try a built-in or inspect the custom example, then tune the status source, speed, and motion
         settings.
@@ -140,7 +140,7 @@ const customSelected = computed(() => selectedEffect.value === customEffectExamp
           aria-labelledby="custom-effect-title"
         >
           <p class="eyebrow">Custom effect example</p>
-          <h3 id="custom-effect-title">Converge from both edges.</h3>
+          <h3 id="custom-effect-title">Converge from both edges</h3>
           <p>
             This is the complete effect running in the preview. Implement <code>enter</code> and
             <code>transition</code>, then pass your effect beside the built-ins.

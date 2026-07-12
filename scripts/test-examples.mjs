@@ -36,7 +36,7 @@ try {
     await verifyExample(name, tarballs);
   }
 
-  process.stdout.write('Core, React, Vue, and Svelte examples built from packed packages.\n');
+  process.stdout.write('TypeScript, React, Vue, and Svelte examples built from packed packages.\n');
 } finally {
   await rm(temporaryRoot, { force: true, recursive: true });
 }

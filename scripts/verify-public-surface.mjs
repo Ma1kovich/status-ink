@@ -46,6 +46,24 @@ for (const exampleName of ['core', 'react', 'vue', 'svelte']) {
 await access(join(root, '.github', 'assets', 'status-ink-demo.gif'));
 await access(join(root, '.github', 'assets', 'status-ink-demo.png'));
 
+const rootReadme = await readText('README.md');
+assert(!rootReadme.includes('Core example'), 'README uses the obsolete Core example label');
+
+const demoHtml = await readText('apps/demo/index.html');
+assert(!/\bCore\b/u.test(demoHtml), 'demo metadata uses the obsolete Core label');
+
+const demoApp = await readText('apps/demo/src/App.vue');
+assert(
+  !/<a[^>]+href="#\S+"[^>]+target="_blank"/u.test(demoApp),
+  'demo opens same-page navigation in a new tab',
+);
+
+const productHero = await readText('apps/demo/src/components/ProductHero.vue');
+assert(
+  !/<a[^>]+href="#\S+"[^>]+target="_blank"/u.test(productHero),
+  'hero opens same-page navigation in a new tab',
+);
+
 const publicFiles = [
   'README.md',
   'CONTRIBUTING.md',

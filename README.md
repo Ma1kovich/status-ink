@@ -1,6 +1,6 @@
 <h1><img src="apps/demo/public/status-ink-splatter.svg" alt="" width="40"> status-ink</h1>
 
-Animated status and progress text for interfaces that need a little motion while work is happening.
+Animated status and progress text for React, Vue, and other interfaces.
 Status Ink provides framework-free primitives plus native adapters for React, Vue, and Svelte.
 
 <picture>
@@ -24,7 +24,7 @@ export function LoadingStatus({ status }: { status: string }) {
 ```
 
 [Live demo](https://ma1kovich.github.io/status-ink/) ·
-[Core example](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/core?startScript=dev) ·
+[TypeScript example](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/core?startScript=dev) ·
 [React example](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/react?startScript=dev) ·
 [Vue example](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/vue?startScript=dev) ·
 [Svelte example](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/svelte?startScript=dev)
@@ -162,7 +162,7 @@ The adapters keep animated visual frames separate from stable live-region announ
 
 Reduced motion defaults to `auto` in framework adapters and follows
 `prefers-reduced-motion`. It preserves status changes while disabling text effects and shimmer.
-Core accepts the resolved boolean through `reducedMotion`.
+The framework-free package accepts the resolved boolean through `reducedMotion`.
 
 Shimmer can be disabled independently and themed with CSS custom properties:
 

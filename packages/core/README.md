@@ -45,7 +45,7 @@ await animator.done;
 Status labels are caller-owned. Built-in effects are available as named imports and through the
 ordered `effects` array. `speed` changes effect playback; it does not change `holdMs`.
 
-[Open the core example in StackBlitz](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/core?startScript=dev)
+[Open the TypeScript example in StackBlitz](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/core?startScript=dev)
 
 [Documentation](https://github.com/Ma1kovich/status-ink#readme) ·
 [Live demo](https://ma1kovich.github.io/status-ink/) ·

@@ -27,7 +27,7 @@ const stackBlitzUrls: Record<Integration, string> = {
 <template>
   <section id="examples" class="code-section" aria-labelledby="code-title">
     <div class="section-heading section-heading--compact">
-      <h2 id="code-title">Choose your integration.</h2>
+      <h2 id="code-title">Choose your integration</h2>
     </div>
 
     <div class="code-example">

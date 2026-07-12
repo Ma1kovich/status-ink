@@ -4,6 +4,7 @@ Repository guidance for coding agents and contributors.
 
 ## Commands
 
+- Use Conventional Commits for every commit; generated changelogs depend on the commit history.
 - Format with `npm run format`.
 - Check formatting, lint, and types with `npm run check`.
 - Run tests with `npm test`.

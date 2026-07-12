@@ -1,6 +1,6 @@
 import { StatusInk } from '@status-ink/react';
 import '@status-ink/react/style.css';
-import { StrictMode, useEffect, useState } from 'react';
+import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import './style.css';
@@ -8,13 +8,13 @@ import './style.css';
 const controlledStatuses = ['Queued', 'Tracing dependencies', 'Ready to ship'] as const;
 
 function Example() {
-  const [mounted, setMounted] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [statusIndex, setStatusIndex] = useState(0);
 
   return (
     <main>
       <p className="eyebrow">@status-ink/react</p>
-      <h1>Animated status text for React.</h1>
+      <h1>Animated status text for React</h1>
       <label>
         <input
           checked={reducedMotion}
@@ -23,27 +23,6 @@ function Example() {
         />{' '}
         Reduce motion
       </label>
-      <button onClick={() => setMounted((value) => !value)} type="button">
-        {mounted ? 'Unmount examples' : 'Mount examples'}
-      </button>
-      {mounted ? <StatusExamples reducedMotion={reducedMotion} /> : <p>Examples stopped.</p>}
-    </main>
-  );
-}
-
-function StatusExamples({ reducedMotion }: { reducedMotion: boolean }) {
-  const [statusIndex, setStatusIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setStatusIndex((index) => (index + 1) % controlledStatuses.length);
-    }, 2200);
-
-    return () => window.clearInterval(interval);
-  }, []);
-
-  return (
-    <>
       <section>
         <h2>Controlled status</h2>
         <p className="status">
@@ -55,9 +34,15 @@ function StatusExamples({ reducedMotion }: { reducedMotion: boolean }) {
             status={controlledStatuses[statusIndex] ?? controlledStatuses[0]}
           />
         </p>
+        <button
+          onClick={() => setStatusIndex((index) => (index + 1) % controlledStatuses.length)}
+          type="button"
+        >
+          Next status
+        </button>
       </section>
       <section>
-        <h2>Autonomous fallback</h2>
+        <h2>Autonomous rotation</h2>
         <p className="status">
           <StatusInk
             effectSwitchEvery={1}
@@ -69,7 +54,7 @@ function StatusExamples({ reducedMotion }: { reducedMotion: boolean }) {
           />
         </p>
       </section>
-    </>
+    </main>
   );
 }
 

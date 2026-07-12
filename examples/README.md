@@ -3,7 +3,7 @@
 Each directory is a standalone Vite project that uses the public `0.1.0` package interface and is
 the source for its linked StackBlitz project.
 
-- [Core](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/core?startScript=dev)
+- [TypeScript](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/core?startScript=dev)
 - [React](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/react?startScript=dev)
 - [Vue](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/vue?startScript=dev)
 - [Svelte](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/svelte?startScript=dev)
