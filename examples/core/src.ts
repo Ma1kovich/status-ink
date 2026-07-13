@@ -1,4 +1,9 @@
-import { startStatusAnimator, startStatusTransition } from '@status-ink/core';
+import {
+  createDecodeEffect,
+  createSeededRandom,
+  startStatusAnimator,
+  startStatusTransition,
+} from '@status-ink/core';
 
 import './style.css';
 
@@ -47,7 +52,12 @@ window.addEventListener('pagehide', () => cleanup.stop(), { once: true });
 
 function startExamples() {
   const reducedMotion = reducedMotionInput.checked;
+  const digitalDecode = createDecodeEffect({
+    glyphs: '01',
+    random: createSeededRandom('core-custom-glyphs'),
+  });
   const transition = startStatusTransition({
+    effects: [digitalDecode],
     initial: 'enter',
     reducedMotion,
     seed: 'core-controlled',

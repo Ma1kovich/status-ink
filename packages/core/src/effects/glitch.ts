@@ -1,10 +1,10 @@
 import type { RandomSource } from '../random';
 import type { TextEffect, TextFrame } from '../types';
+import { normalizeGlyphPool, randomGlyph, type GlyphEffectOptions } from './glyph-pool';
 import {
   textEffectInputToArray,
   textEffectInputToString,
   holdLastFrame,
-  randomFrom,
   resolveEffectRandom,
   shuffleArrayInPlace,
   textFrame,
@@ -15,22 +15,25 @@ const GLITCH_CHARS = '!@#$%^&*<>{}[]|/\\~`';
 function corruptAt(
   graphemes: readonly string[],
   positions: ReadonlySet<number>,
+  glyphs: readonly string[],
   random: RandomSource,
 ): string {
   let result = '';
 
   for (let i = 0; i < graphemes.length; i++) {
-    result += positions.has(i) ? randomFrom(GLITCH_CHARS, random) : (graphemes[i] ?? '');
+    result += positions.has(i) ? randomGlyph(glyphs, random) : (graphemes[i] ?? '');
   }
 
   return result;
 }
 
-export function createGlitchEffect(random?: RandomSource): TextEffect {
+export function createGlitchEffect(options: GlyphEffectOptions = {}): TextEffect {
+  const glyphs = normalizeGlyphPool(options.glyphs, GLITCH_CHARS);
+
   return {
     enter(text) {
       const frameRandom = resolveEffectRandom(
-        random,
+        options.random,
         'glitch',
         'enter',
         textEffectInputToString(text),
@@ -38,15 +41,15 @@ export function createGlitchEffect(random?: RandomSource): TextEffect {
       const frames: TextFrame[] = [];
       const graphemes = textEffectInputToArray(text);
       const corrupted = new Set<number>(Array.from({ length: text.length }, (_, i) => i));
-      frames.push(textFrame(corruptAt(graphemes, corrupted, frameRandom), 100));
+      frames.push(textFrame(corruptAt(graphemes, corrupted, glyphs, frameRandom), 100));
 
       for (let i = 0; i < text.length; i++) {
         for (let frame = 0; frame < 2; frame++) {
-          frames.push(textFrame(corruptAt(graphemes, corrupted, frameRandom), 40));
+          frames.push(textFrame(corruptAt(graphemes, corrupted, glyphs, frameRandom), 40));
         }
 
         corrupted.delete(i);
-        frames.push(textFrame(corruptAt(graphemes, corrupted, frameRandom), 30));
+        frames.push(textFrame(corruptAt(graphemes, corrupted, glyphs, frameRandom), 30));
       }
 
       return frames;
@@ -54,7 +57,7 @@ export function createGlitchEffect(random?: RandomSource): TextEffect {
 
     transition(from, to) {
       const frameRandom = resolveEffectRandom(
-        random,
+        options.random,
         'glitch',
         'transition',
         textEffectInputToString(from),
@@ -70,7 +73,7 @@ export function createGlitchEffect(random?: RandomSource): TextEffect {
 
       for (const idx of indices) {
         corrupted.add(idx);
-        frames.push(textFrame(corruptAt(fromGraphemes, corrupted, frameRandom), 35));
+        frames.push(textFrame(corruptAt(fromGraphemes, corrupted, glyphs, frameRandom), 35));
       }
 
       holdLastFrame(frames, 150);
@@ -79,11 +82,11 @@ export function createGlitchEffect(random?: RandomSource): TextEffect {
 
       for (let i = 0; i < to.length; i++) {
         for (let frame = 0; frame < 2; frame++) {
-          frames.push(textFrame(corruptAt(toGraphemes, toCorrupted, frameRandom), 40));
+          frames.push(textFrame(corruptAt(toGraphemes, toCorrupted, glyphs, frameRandom), 40));
         }
 
         toCorrupted.delete(i);
-        frames.push(textFrame(corruptAt(toGraphemes, toCorrupted, frameRandom), 30));
+        frames.push(textFrame(corruptAt(toGraphemes, toCorrupted, glyphs, frameRandom), 30));
       }
 
       return frames;

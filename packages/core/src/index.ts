@@ -18,6 +18,11 @@ export { createTextEffectInput } from './text-segmentation';
 export {
   binaryEffect,
   brailleEffect,
+  createBinaryEffect,
+  createDecodeEffect,
+  createDnaEffect,
+  createGlitchEffect,
+  createHackerEffect,
   decodeEffect,
   dnaEffect,
   effects,
@@ -32,5 +37,6 @@ export {
   typewriterEffect,
   wipeEffect,
 } from './effects';
+export type { GlyphEffectOptions } from './effects';
 export { startStatusAnimator } from './animator';
 export { startStatusTransition } from './status-transition';

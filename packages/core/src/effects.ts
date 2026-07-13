@@ -18,6 +18,11 @@ import type { TextEffect } from './types';
 export {
   binaryEffect,
   brailleEffect,
+  createBinaryEffect,
+  createDecodeEffect,
+  createDnaEffect,
+  createGlitchEffect,
+  createHackerEffect,
   decodeEffect,
   dnaEffect,
   glitchEffect,
@@ -32,14 +37,18 @@ export {
   wipeEffect,
 };
 
+export type { GlyphEffectOptions } from './effects/glyph-pool';
+
 export function createBuiltInEffects(random?: RandomSource): readonly TextEffect[] {
+  const glyphOptions = random ? { random } : undefined;
+
   return [
-    createBinaryEffect(random),
+    createBinaryEffect(glyphOptions),
     createBrailleEffect(random),
-    createDecodeEffect(random),
-    createDnaEffect(random),
-    createGlitchEffect(random),
-    createHackerEffect(random),
+    createDecodeEffect(glyphOptions),
+    createDnaEffect(glyphOptions),
+    createGlitchEffect(glyphOptions),
+    createHackerEffect(glyphOptions),
     createMorphEffect(),
     createMorseEffect(),
     createRedactedEffect(random),
