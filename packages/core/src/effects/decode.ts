@@ -1,11 +1,11 @@
 import type { RandomSource } from '../random';
 import type { TextEffect, TextFrame } from '../types';
+import { normalizeGlyphPool, randomGlyph, type GlyphEffectOptions } from './glyph-pool';
 import {
   textEffectInputToArray,
   textEffectInputToString,
   filledBooleans,
   holdLastFrame,
-  randomFrom,
   resolveEffectRandom,
   textFrame,
 } from './utils';
@@ -15,22 +15,25 @@ const GLYPHS = '░▒▓◆◇○●◈◊▪▫';
 function scrambledGlyphs(
   graphemes: readonly string[],
   resolved: readonly boolean[],
+  glyphs: readonly string[],
   random: RandomSource,
 ): string {
   let result = '';
 
   for (let i = 0; i < graphemes.length; i++) {
-    result += resolved[i] ? (graphemes[i] ?? '') : randomFrom(GLYPHS, random);
+    result += resolved[i] ? (graphemes[i] ?? '') : randomGlyph(glyphs, random);
   }
 
   return result;
 }
 
-export function createDecodeEffect(random?: RandomSource): TextEffect {
+export function createDecodeEffect(options: GlyphEffectOptions = {}): TextEffect {
+  const glyphs = normalizeGlyphPool(options.glyphs, GLYPHS);
+
   return {
     enter(text) {
       const frameRandom = resolveEffectRandom(
-        random,
+        options.random,
         'decode',
         'enter',
         textEffectInputToString(text),
@@ -40,7 +43,7 @@ export function createDecodeEffect(random?: RandomSource): TextEffect {
       const resolved = filledBooleans(text.length, false);
 
       for (let i = 0; i <= text.length; i++) {
-        frames.push(textFrame(scrambledGlyphs(graphemes, resolved, frameRandom), 80));
+        frames.push(textFrame(scrambledGlyphs(graphemes, resolved, glyphs, frameRandom), 80));
         if (i < text.length) {
           resolved[i] = true;
         }
@@ -51,7 +54,7 @@ export function createDecodeEffect(random?: RandomSource): TextEffect {
 
     transition(from, to) {
       const frameRandom = resolveEffectRandom(
-        random,
+        options.random,
         'decode',
         'transition',
         textEffectInputToString(from),
@@ -64,7 +67,9 @@ export function createDecodeEffect(random?: RandomSource): TextEffect {
 
       for (let i = from.length - 1; i >= 0; i--) {
         outResolved[i] = false;
-        frames.push(textFrame(scrambledGlyphs(fromGraphemes, outResolved, frameRandom), 40));
+        frames.push(
+          textFrame(scrambledGlyphs(fromGraphemes, outResolved, glyphs, frameRandom), 40),
+        );
       }
 
       holdLastFrame(frames, 300);
@@ -72,7 +77,7 @@ export function createDecodeEffect(random?: RandomSource): TextEffect {
       const inResolved = filledBooleans(to.length, false);
 
       for (let i = 0; i <= to.length; i++) {
-        frames.push(textFrame(scrambledGlyphs(toGraphemes, inResolved, frameRandom), 80));
+        frames.push(textFrame(scrambledGlyphs(toGraphemes, inResolved, glyphs, frameRandom), 80));
         if (i < to.length) {
           inResolved[i] = true;
         }

@@ -45,6 +45,27 @@ await animator.done;
 Status labels are caller-owned. Built-in effects are available as named imports and through the
 ordered `effects` array. `speed` changes effect playback; it does not change `holdMs`.
 
+## Custom glyph pools
+
+The `binary`, `decode`, `dna`, `glitch`, and `hacker` effects can draw from a custom grapheme-aware
+pool:
+
+```ts
+import { createDecodeEffect, createSeededRandom, startStatusTransition } from '@status-ink/core';
+
+const digitalDecode = createDecodeEffect({
+  glyphs: '01',
+  random: createSeededRandom('digital'),
+});
+
+startStatusTransition({
+  status: 'Loading',
+  effects: [digitalDecode],
+});
+```
+
+Omit `glyphs` to use the effect's built-in pool. An empty pool is rejected.
+
 [Open the TypeScript example in StackBlitz](https://stackblitz.com/fork/github/Ma1kovich/status-ink/tree/main/examples/core?startScript=dev)
 
 [Documentation](https://github.com/Ma1kovich/status-ink#readme) ·

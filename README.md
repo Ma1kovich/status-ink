@@ -154,6 +154,26 @@ startStatusTransition({
 Effects receive grapheme-aware `TextEffectInput` values, so emoji, flags, and combining marks are
 not split in the middle of an animation.
 
+Effects that draw substitute glyphs can be customized through their factory functions. Custom
+pools are also grapheme-aware, so each emoji or combined character is treated as one glyph.
+
+```ts
+import { createDecodeEffect, createSeededRandom, startStatusTransition } from '@status-ink/core';
+
+const digitalDecode = createDecodeEffect({
+  glyphs: '01',
+  random: createSeededRandom('digital'),
+});
+
+startStatusTransition({
+  status: 'Loading',
+  effects: [digitalDecode],
+});
+```
+
+Custom glyph pools are available for the `binary`, `decode`, `dna`, `glitch`, and `hacker` effect
+factories. Omitting `glyphs` preserves each effect's built-in pool.
+
 ## Accessibility and reduced motion
 
 Adapter text is quiet to assistive technology by default. Set `ariaLive="polite"` in React or

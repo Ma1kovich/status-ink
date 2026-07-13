@@ -3,6 +3,14 @@ import { describe, expect, it } from 'vitest';
 import * as core from '../src/index';
 
 describe('@status-ink/core exports', () => {
+  it('exports configurable glyph effect factories', () => {
+    expect(core.createBinaryEffect).toBeTypeOf('function');
+    expect(core.createDecodeEffect).toBeTypeOf('function');
+    expect(core.createDnaEffect).toBeTypeOf('function');
+    expect(core.createGlitchEffect).toBeTypeOf('function');
+    expect(core.createHackerEffect).toBeTypeOf('function');
+  });
+
   it('exports the custom text effect input helper', () => {
     expect(core.createTextEffectInput).toBeTypeOf('function');
   });
@@ -18,6 +26,7 @@ describe('@status-ink/core exports', () => {
     expect('builtInEffectNames' in core).toBe(false);
     expect('builtInEffects' in core).toBe(false);
     expect('createBuiltInEffects' in core).toBe(false);
+    expect('createBrailleEffect' in core).toBe(false);
     expect('createInkEffect' in core).toBe(false);
     expect('createSpotlightEffect' in core).toBe(false);
     expect('createWipeEffect' in core).toBe(false);
